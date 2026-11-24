@@ -28,11 +28,10 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'mod_biblioclubrubook';  // Full name of the plugin.
-$plugin->version = 2026101201; // The current module version (Date: YYYYMMDDXX).
+$plugin->version = 2026112500; // The current module version (Date: YYYYMMDDXX).
 $plugin->requires = 2018051703; // Requires Moodle 3.5.3 (Privacy user-list API).
 $plugin->maturity = MATURITY_STABLE; // Maturity level of this plugin version.
-$plugin->release = '1.11'; // Human readable version name.
-// Before release, require the block version introducing organisation_login.
+$plugin->release = '1.12'; // Human readable version name.
 $plugin->dependencies = [
-    'block_biblioclub_ru' => 2026101200,
+    'block_biblioclub_ru' => 2026112500,
 ];

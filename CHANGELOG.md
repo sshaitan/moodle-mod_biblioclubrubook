@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased — Marketplace review follow-up
+## 2026-11-25 - v1.12
 
 - Build readable Moodle AMD sources with the standard Grunt pipeline and ship
   the matching source maps (#7). Use the Moodle Modal API and escaped Mustache
@@ -17,7 +17,8 @@
   styles locally and keep layout rules in the plugin stylesheet (#11, #12, #17).
 - Use Moodle-managed sessions and cap every library request at 20 seconds in
   total and 5 seconds to connect (#15, #19).
-- Share the block's SHA-512 organisation signature implementation (#18).
+- Share the block's SHA-512 organisation signature implementation and require
+  `block_biblioclub_ru` v0.0.8 or later (#18).
 - Keep book exports linked to the Moodle activity and retain the cover setting
   when duplicating, backing up or restoring a book.
 - Check structure, PHP syntax, Moodle PHP standards, Grunt, JavaScript and

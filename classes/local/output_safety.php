@@ -58,7 +58,7 @@ final class output_safety {
      * Convert external HTML to display text, not executable markup.
      *
      * @param mixed $value External title, author or description.
-     * @return string Plain text for an escaped attribute or Vue v-text.
+     * @return string Plain text for escaped attributes and template variables.
      */
     public static function plain_text($value): string {
         return is_scalar($value) ? trim(html_to_text((string)$value, 0, false)) : '';
