@@ -18,6 +18,8 @@
  * Book from biblioclub.ru module
  *
  * @package mod_biblioclubrubook
+ * @copyright 2020 Vadim Dvorovenko
+ * @copyright 2020 ООО «ЗНАНИУМ»
  * @copyright 2022 Pavel Lobanov
  * @license http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -31,7 +33,6 @@ require_once($CFG->dirroot . '/mod/biblioclubrubook/backup/moodle2/backup_biblio
  * Backup task
  */
 class backup_biblioclubrubook_activity_task extends backup_activity_task {
-
     /**
      * No specific settings for this activity
      */
@@ -51,18 +52,18 @@ class backup_biblioclubrubook_activity_task extends backup_activity_task {
      * @param string $content
      * @return string
      */
-    static public function encode_content_links($content) {
+    public static function encode_content_links($content) {
         global $CFG;
 
         $base = preg_quote($CFG->wwwroot . '/mod/biblioclubrubook', '#');
 
         // Access a list of all links in a course.
-        $pattern = '#('.$base.'/index\.php\?id=)([0-9]+)#';
+        $pattern = '#(' . $base . '/index\.php\?id=)([0-9]+)#';
         $replacement = '$@BIBLIOCLUBRUBOOKINDEX*$2@$';
         $content = preg_replace($pattern, $replacement, $content);
 
         // Access the link supplying a course module id.
-        $pattern = '#('.$base.'/view\.php\?id=)([0-9]+)#';
+        $pattern = '#(' . $base . '/view\.php\?id=)([0-9]+)#';
         $replacement = '$@BIBLIOCLUBRUBOOKVIEWBYID*$2@$';
         $content = preg_replace($pattern, $replacement, $content);
 

@@ -18,6 +18,8 @@
  * Book from biblioclub.ru module
  *
  * @package mod_biblioclubrubook
+ * @copyright 2020 Vadim Dvorovenko
+ * @copyright 2020 ООО «ЗНАНИУМ»
  * @copyright 2022 Pavel Lobanov
  * @license http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -33,8 +35,8 @@ $id = required_param('id', PARAM_INT); // Course module ID.
 $forceview = optional_param('forceview', 0, PARAM_BOOL);
 
 $cm = get_coursemodule_from_id('biblioclubrubook', $id, 0, false, MUST_EXIST);
-$book = $DB->get_record('biblioclubrubook', array('id' => $cm->instance), '*', MUST_EXIST);
-$course = $DB->get_record('course', array('id' => $cm->course), '*', MUST_EXIST);
+$book = $DB->get_record('biblioclubrubook', ['id' => $cm->instance], '*', MUST_EXIST);
+$course = $DB->get_record('course', ['id' => $cm->course], '*', MUST_EXIST);
 
 require_course_login($course, true, $cm);
 $context = context_module::instance($cm->id);
@@ -43,46 +45,50 @@ require_capability('mod/biblioclubrubook:view', $context);
 // Completion and trigger events.
 biblioclubrubook_view($book, $course, $cm, $context);
 
-$PAGE->set_url('/mod/biblioclubrubook/view.php', array('id' => $cm->id));
+$PAGE->set_url('/mod/biblioclubrubook/view.php', ['id' => $cm->id]);
 
-$params = array(
-	'contextid' => $context->id,
-	'documentid' => $book->bookid,
-);
+$params = [
+    'contextid' => $context->id,
+    'documentid' => $book->bookid,
+];
 if ($book->bookpage) {
-	$params['page'] = $book->bookpage;
+    $params['page'] = $book->bookpage;
 }
 
-// подгружаем ссылки на просмотр
+// Load the reader links.
 $cookie = ub_api::get_auth_cookie();
 if (empty($cookie)) {
-	// что-то не так с аутентификацией
-	biblioclubrubook_error_redirect_handler($book->bookid);
+    // Use the book-page fallback when authentication fails.
+    biblioclubrubook_error_redirect_handler($book->bookid);
 }
 
-$ub_links = ub_api::getLinks($cookie, $book->bookid, $book->bookpage);
+$ublinks = ub_api::get_links($cookie, $book->bookid, $book->bookpage);
+$readerurl = \mod_biblioclubrubook\local\output_safety::library_url(
+    is_array($ublinks) ? ($ublinks['url'] ?? null) : null
+);
 
-if (empty($ub_links)){
-	// не удалось получить ссылки
-	biblioclubrubook_error_redirect_handler($book->bookid);
+if ($readerurl === '') {
+    // Use the book-page fallback when no reader link is available.
+    biblioclubrubook_error_redirect_handler($book->bookid);
 }
 
 if (!course_get_format($course)->has_view_page()) {
-	if (has_capability('moodle/course:manageactivities', $context)
-		|| has_capability('moodle/course:update', $context->get_course_context())
-	) {
-		$forceview = true;
-	}
+    if (
+        has_capability('moodle/course:manageactivities', $context)
+        || has_capability('moodle/course:update', $context->get_course_context())
+    ) {
+        $forceview = true;
+    }
 }
 $config = get_config('biblioclubrubook');
 
-if ($config->forcenewpage){
-	biblioclubrubook_forced_newpage_workaround($book, $cm, $course, $ub_links);
+if ($config->forcenewpage) {
+    biblioclubrubook_forced_newpage_workaround($book, $cm, $course, $readerurl);
 }
 
-$url = new moodle_url('https:'.$ub_links['url']);
+$url = new moodle_url($readerurl);
 if (!$forceview) {
-	redirect($url);
+    redirect($url);
 }
 
-biblioclubrubook_print_workaround($book, $cm, $course, $ub_links);
+biblioclubrubook_print_workaround($book, $cm, $course, $readerurl);

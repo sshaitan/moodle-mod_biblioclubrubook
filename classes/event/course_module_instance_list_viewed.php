@@ -18,6 +18,8 @@
  * Book from biblioclub.ru module
  *
  * @package mod_biblioclubrubook
+ * @copyright 2020 Vadim Dvorovenko
+ * @copyright 2020 ООО «ЗНАНИУМ»
  * @copyright 2022 Pavel Lobanov
  * @license http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -25,11 +27,8 @@
 
 namespace mod_biblioclubrubook\event;
 
-defined('MOODLE_INTERNAL') || die();
-
 /**
  * List view event
  */
 class course_module_instance_list_viewed extends \core\event\course_module_instance_list_viewed {
-
 }

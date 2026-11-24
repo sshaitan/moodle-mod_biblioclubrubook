@@ -18,6 +18,8 @@
  * Book from biblioclub.ru module
  *
  * @package mod_biblioclubrubook
+ * @copyright 2020 Vadim Dvorovenko
+ * @copyright 2020 ООО «ЗНАНИУМ»
  * @copyright 2022 Pavel Lobanov
  * @license http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -26,12 +28,13 @@
 
 defined('MOODLE_INTERNAL') || die;
 
-$functions = array(
-    'mod_biblioclubrubook_search' => array(
+$functions = [
+    'mod_biblioclubrubook_search' => [
         'classname' => 'mod_biblioclubrubook\search_api',
         'methodname' => 'search_books',
         'description' => 'Search books',
         'type' => 'read',
         'ajax' => true,
-    ),
-);
+        'capabilities' => 'mod/biblioclubrubook:addinstance',
+    ],
+];

@@ -18,6 +18,8 @@
  * Book from biblioclub.ru module
  *
  * @package mod_biblioclubrubook
+ * @copyright 2020 Vadim Dvorovenko
+ * @copyright 2020 ООО «ЗНАНИУМ»
  * @copyright 2022 Pavel Lobanov
  * @license http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -62,11 +64,12 @@ $string['privacy:metadata:external:bookid'] = 'The identifiers of books searched
 $string['privacy:metadata:external:pages'] = 'The requested book page or page range.';
 $string['search_btn'] = 'Search';
 $string['search_error'] = 'Error occurred';
+$string['search_pages'] = 'Search result pages';
 $string['searching'] = '... searching ...';
 $string['select_book_btn'] = 'Select';
 $string['mod_form_show_cover'] = 'Show book cover';
 $string['mod_form_force_newpage'] = 'Force open book viewer in a new tab';
 $string['mod_newpage_loading_title'] = 'Book viewer is loading...';
-$string['mod_newpage_loading_description'] = 'To use this functionality please allow open any popups for this resource (site)';
+$string['mod_newpage_loading_description'] = 'The reader opens in a new tab. If it does not open automatically, use the button below.';
 $string['mod_newpage_copyright'] = 'Biblioclub digital library, 2024';
 $string['sandbox_domain_override'] = 'Biblioclub sandbox domain override';

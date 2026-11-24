@@ -18,11 +18,11 @@
  * Book from biblioclub.ru module
  *
  * @package mod_biblioclubrubook
+ * @copyright 2020 Vadim Dvorovenko
+ * @copyright 2020 ООО «ЗНАНИУМ»
  * @copyright 2022 Pavel Lobanov
  * @license http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-
-defined('MOODLE_INTERNAL') || die;
 
 /**
  * Redirect to the book page when the API cannot return a reader link.
@@ -43,18 +43,18 @@ function biblioclubrubook_error_redirect_handler($bookid) {
  * @param object $book
  * @param object $cm
  * @param object $course
- * @param array $ub_links
+ * @param string $readerurl Validated reader URL.
  * @return does not return
  */
-function biblioclubrubook_print_workaround($book, $cm, $course, $ub_links) {
+function biblioclubrubook_print_workaround($book, $cm, $course, $readerurl) {
     global $OUTPUT;
-	
-	biblioclubrubook_print_header($book, $cm, $course);
-	biblioclubrubook_print_heading($book, $cm, $course);
-	biblioclubrubook_print_intro($book, $cm, $course);
+
+    biblioclubrubook_print_header($book, $cm, $course);
+    biblioclubrubook_print_heading($book, $cm, $course);
+    biblioclubrubook_print_intro($book, $cm, $course);
 
     echo html_writer::start_div('text-center');
-	echo $ub_links['view'];
+    echo \mod_biblioclubrubook\local\output_safety::reader_link($readerurl);
     echo html_writer::end_div();
 
     echo $OUTPUT->footer();
@@ -62,21 +62,27 @@ function biblioclubrubook_print_workaround($book, $cm, $course, $ub_links) {
 }
 
 
-function biblioclubrubook_forced_newpage_workaround($book, $cm, $course, $ub_links)
-{
-	global $OUTPUT;
-	
-	$link = 'https:'.$ub_links['url'];
-	$title = get_string('mod_newpage_loading_title', 'biblioclubrubook');
-	$description = get_string('mod_newpage_loading_description', 'biblioclubrubook');
-	$copyright = get_string('mod_newpage_copyright', 'biblioclubrubook');
-	echo $OUTPUT->render_from_template('biblioclubrubook/newpage', [
-		'name' => $link,
-		'title' => $title,
-		'description' => $description,
-		'copyright' => $copyright
-	]);
-	die;
+/**
+ * Render the reader launch page with a manual-link fallback.
+ *
+ * @param object $book Book resource.
+ * @param object $cm Course module.
+ * @param object $course Containing course.
+ * @param string $readerurl Validated reader URL.
+ * @return void
+ */
+function biblioclubrubook_forced_newpage_workaround($book, $cm, $course, $readerurl) {
+    global $OUTPUT, $PAGE;
+    $PAGE->requires->js_call_amd('mod_biblioclubrubook/reader', 'init', ['mod-biblioclubrubook-reader']);
+    biblioclubrubook_print_header($book, $cm, $course);
+    echo $OUTPUT->render_from_template('mod_biblioclubrubook/newpage', [
+        'readerurl' => \mod_biblioclubrubook\local\output_safety::library_url($readerurl),
+        'title' => get_string('mod_newpage_loading_title', 'biblioclubrubook'),
+        'description' => get_string('mod_newpage_loading_description', 'biblioclubrubook'),
+        'linktext' => get_string('clicktoopen', 'biblioclubrubook'),
+    ]);
+    echo $OUTPUT->footer();
+    die;
 }
 
 /**
@@ -89,7 +95,7 @@ function biblioclubrubook_forced_newpage_workaround($book, $cm, $course, $ub_lin
 function biblioclubrubook_print_header($biblioclubrubook, $cm, $course) {
     global $PAGE, $OUTPUT;
 
-    $PAGE->set_title($course->shortname.': '.$biblioclubrubook->name);
+    $PAGE->set_title($course->shortname . ': ' . $biblioclubrubook->name);
     $PAGE->set_heading($course->fullname);
     $PAGE->set_activity_record($biblioclubrubook);
     echo $OUTPUT->header();

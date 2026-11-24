@@ -8,11 +8,11 @@
 //
 // Moodle is distributed in the hope that it will be useful,
 // but WITHOUT ANY WARRANTY; without even the implied warranty of
-// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 // GNU General Public License for more details.
 //
 // You should have received a copy of the GNU General Public License
-// along with Moodle. If not, see <http://www.gnu.org/licenses/>.
+// along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
 namespace mod_biblioclubrubook\privacy;
 
@@ -31,7 +31,9 @@ use core_privacy\local\request\userlist;
  */
 #[\PHPUnit\Framework\Attributes\CoversClass(provider::class)]
 final class provider_test extends \advanced_testcase {
-    /** The provider declares actual identity and reading data transferred to EBS. */
+    /**
+     * The provider declares actual identity and reading data transferred to EBS.
+     */
     public function test_metadata(): void {
         $this->resetAfterTest();
         $items = provider::get_metadata(new collection('mod_biblioclubrubook'))->get_collection();
@@ -45,7 +47,11 @@ final class provider_test extends \advanced_testcase {
         $this->assertTrue((new \core_privacy\manager())->component_is_compliant('mod_biblioclubrubook'));
     }
 
-    /** Requests do not invent local user data or delete course resources. */
+    /**
+
+     * Requests do not invent local user data or delete course resources.
+
+     */
     public function test_local_requests_are_empty(): void {
         global $DB;
         $this->resetAfterTest();

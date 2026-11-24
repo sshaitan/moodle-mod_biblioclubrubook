@@ -1,0 +1,91 @@
+name: Moodle plugin checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_DB: moodle_ci
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports:
+          - 5432:5432
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 3s --health-retries 20
+    steps:
+      - name: Check out Moodle
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          repository: moodle/moodle
+          ref: v5.2.2
+          path: moodle
+          persist-credentials: false
+      - name: Check out the book module
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          path: moodle/public/mod/biblioclubrubook
+          persist-credentials: false
+      - name: Check out the companion block
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          repository: sshaitan/moodle-block_biblioclub_ru
+          ref: ${{ vars.BIBLIOCLUB_BLOCK_REF || 'master' }}
+          path: moodle/public/blocks/biblioclub_ru
+          persist-credentials: false
+      - name: Set up PHP
+        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2
+        with:
+          php-version: '8.4'
+          extensions: curl, exif, gd, intl, mbstring, pgsql, soap, sodium, xml, zip
+          ini-values: max_input_vars=5000
+          coverage: none
+          tools: composer:v2
+      - name: Set up Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22.23.1
+          cache: npm
+          cache-dependency-path: moodle/npm-shrinkwrap.json
+      - name: Download pinned official validator
+        run: |
+          curl --fail --silent --show-error --location \
+            https://github.com/moodlehq/moodle-plugin-ci/releases/download/4.5.11/moodle-plugin-ci.phar \
+            --output moodle-plugin-ci.phar
+          echo '39b5d0d71f5ab88fac1c3f5fc1166b8673bc0a488b29cd8c56a8bca56a8f8bca  moodle-plugin-ci.phar' | sha256sum --check
+      - name: Prepare isolated test configuration
+        run: |
+          mkdir -p /tmp/biblioclub-block-ci/site /tmp/biblioclub-block-ci/phpunit
+          cp moodle/public/blocks/biblioclub_ru/tests/fixtures/phpunit_config.php moodle/config.php
+      - name: Validate plugin structure and PHP
+        env:
+          PLUGIN_DIR: moodle/public/mod/biblioclubrubook
+        run: |
+          php moodle-plugin-ci.phar validate --moodle=moodle "$PLUGIN_DIR"
+          php moodle-plugin-ci.phar phplint "$PLUGIN_DIR"
+          php moodle-plugin-ci.phar phpcs --standard=moodle-extra --max-warnings=0 "$PLUGIN_DIR"
+      - name: Install Moodle's locked development dependencies
+        working-directory: moodle
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          composer install --no-interaction --prefer-dist --no-progress
+      - name: Check JavaScript and CSS with Moodle Grunt
+        run: php moodle-plugin-ci.phar grunt --max-lint-warnings=0 --moodle=moodle moodle/public/mod/biblioclubrubook
+      - name: Run JavaScript regression tests
+        working-directory: moodle/public/mod/biblioclubrubook
+        run: for test in tests/js/*_test.cjs; do node "$test" || exit 1; done
+      - name: Initialise isolated PHPUnit site
+        working-directory: moodle
+        run: php public/admin/tool/phpunit/cli/init.php --disable-composer
+      - name: Run book module regression tests
+        working-directory: moodle
+        run: vendor/bin/phpunit --testsuite mod_biblioclubrubook_testsuite --fail-on-warning

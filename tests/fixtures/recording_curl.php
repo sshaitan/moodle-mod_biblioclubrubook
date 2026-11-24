@@ -8,15 +8,13 @@
 //
 // Moodle is distributed in the hope that it will be useful,
 // but WITHOUT ANY WARRANTY; without even the implied warranty of
-// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 // GNU General Public License for more details.
 //
 // You should have received a copy of the GNU General Public License
-// along with Moodle. If not, see <http://www.gnu.org/licenses/>.
+// along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
 namespace mod_biblioclubrubook;
-
-defined('MOODLE_INTERNAL') || die();
 
 /**
  * Offline HTTP client recording request parameters.
@@ -33,11 +31,27 @@ class recording_curl extends \curl {
     /** @var int Number of requests. */
     public $calls = 0;
 
+    /**
+     * Return the configured synthetic GET response.
+     *
+     * @param string $url Request URL.
+     * @param array $params Query parameters.
+     * @param array $options Curl options.
+     * @return string Synthetic response.
+     */
     public function get($url, $params = [], $options = []) {
         $this->record('GET', $url, $params, $options);
         return $this->body;
     }
 
+    /**
+     * Return the configured synthetic POST response.
+     *
+     * @param string $url Request URL.
+     * @param array|string $params Request payload.
+     * @param array $options Curl options.
+     * @return string Synthetic response.
+     */
     public function post($url, $params = '', $options = []) {
         $this->record('POST', $url, $params, $options);
         return $this->body;

@@ -18,22 +18,25 @@
  * Book from biblioclub.ru module
  *
  * @package mod_biblioclubrubook
+ * @copyright 2020 Vadim Dvorovenko
+ * @copyright 2020 ООО «ЗНАНИУМ»
  * @copyright 2022 Pavel Lobanov
  * @license http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
 require('../../config.php');
+require_once(__DIR__ . '/lib.php');
 
 $id = required_param('id', PARAM_INT); // Course id.
 
-$course = $DB->get_record('course', array('id' => $id), '*', MUST_EXIST);
+$course = $DB->get_record('course', ['id' => $id], '*', MUST_EXIST);
 
 require_course_login($course, true);
 $PAGE->set_pagelayout('incourse');
 
-$params = array(
-    'context' => context_course::instance($course->id)
-);
+$params = [
+    'context' => context_course::instance($course->id),
+];
 $event = \mod_biblioclubrubook\event\course_module_instance_list_viewed::create($params);
 $event->add_record_snapshot('course', $course);
 $event->trigger();
@@ -44,8 +47,8 @@ $strname         = get_string('name');
 $strintro        = get_string('moduleintro');
 $strlastmodified = get_string('lastmodified');
 
-$PAGE->set_url('/mod/biblioclubrubook/index.php', array('id' => $course->id));
-$PAGE->set_title($course->shortname.': '.$strurls);
+$PAGE->set_url('/mod/biblioclubrubook/index.php', ['id' => $course->id]);
+$PAGE->set_title($course->shortname . ': ' . $strurls);
 $PAGE->set_heading($course->fullname);
 $PAGE->navbar->add($strurls);
 echo $OUTPUT->header();
@@ -61,18 +64,19 @@ $table = new html_table();
 $table->attributes['class'] = 'generaltable mod_index';
 
 if ($usesections) {
-    $strsectionname = get_string('sectionname', 'format_'.$course->format);
-    $table->head  = array ($strsectionname, $strname, $strintro);
-    $table->align = array ('center', 'left', 'left');
+    $strsectionname = get_string('sectionname', 'format_' . $course->format);
+    $table->head  = [$strsectionname, $strname, $strintro];
+    $table->align = ['center', 'left', 'left'];
 } else {
-    $table->head  = array ($strlastmodified, $strname, $strintro);
-    $table->align = array ('left', 'left', 'left');
+    $table->head  = [$strlastmodified, $strname, $strintro];
+    $table->align = ['left', 'left', 'left'];
 }
 
 $modinfo = get_fast_modinfo($course);
 $currentsection = '';
 foreach ($books as $book) {
     $cm = $modinfo->cms[$book->coursemodule];
+    biblioclubrubook_cm_info_view($cm);
     if ($usesections) {
         $printsection = '';
         if ($book->section !== $currentsection) {
@@ -85,20 +89,23 @@ foreach ($books as $book) {
             $currentsection = $book->section;
         }
     } else {
-        $printsection = '<span class="smallinfo">'.userdate($book->timemodified)."</span>";
+        $printsection = html_writer::span(userdate($book->timemodified), 'smallinfo');
     }
 
-    $extra = empty($cm->extra) ? '' : $cm->extra;
     $icon = '';
     if (!empty($cm->icon)) {
         $icon = $OUTPUT->pix_icon($cm->icon, get_string('modulename', $cm->modname)) . ' ';
     }
 
-    $class = $book->visible ? '' : 'class="dimmed"'; // Hidden modules are dimmed.
-    $table->data[] = array (
+    $attributes = $book->visible ? [] : ['class' => 'dimmed'];
+    $table->data[] = [
         $printsection,
-        "<a $class $extra href=\"view.php?id=$cm->id\">".$icon.format_string($book->name)."</a>",
-        format_module_intro('biblioclubrubook', $book, $cm->id));
+        html_writer::link(
+            new moodle_url('/mod/biblioclubrubook/view.php', ['id' => $cm->id]),
+            $icon . format_string($book->name),
+            $attributes
+        ),
+        format_module_intro('biblioclubrubook', $book, $cm->id)];
 }
 
 echo html_writer::table($table);

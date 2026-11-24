@@ -8,11 +8,11 @@
 //
 // Moodle is distributed in the hope that it will be useful,
 // but WITHOUT ANY WARRANTY; without even the implied warranty of
-// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 // GNU General Public License for more details.
 //
 // You should have received a copy of the GNU General Public License
-// along with Moodle. If not, see <http://www.gnu.org/licenses/>.
+// along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
 /**
  * Copy to a disposable Moodle 5.2 checkout for structure validation only.
@@ -21,6 +21,8 @@
  * @copyright 2026 Pavel Lobanov
  * @license http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+// This standalone fixture uses ABORT_AFTER_CONFIG before Moodle defines MOODLE_INTERNAL.
+// phpcs:ignore moodle.Files.MoodleInternal.MoodleInternalGlobalState
 if (!defined('ABORT_AFTER_CONFIG') || !ABORT_AFTER_CONFIG) {
     throw new RuntimeException('This fixture is only for static plugin validation, not a Moodle installation.');
 }

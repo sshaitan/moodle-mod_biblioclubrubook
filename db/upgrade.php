@@ -18,14 +18,20 @@
  * Book from biblioclub.ru module
  *
  * @package mod_biblioclubrubook
+ * @copyright 2020 Vadim Dvorovenko
+ * @copyright 2020 ООО «ЗНАНИУМ»
  * @copyright 2022 Pavel Lobanov
  * @license http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
 
 
-defined('MOODLE_INTERNAL') || die();
-
+/**
+ * Upgrade the activity module.
+ *
+ * @param int $oldversion Previously installed version.
+ * @return bool Whether the upgrade succeeded.
+ */
 function xmldb_biblioclubrubook_upgrade($oldversion) {
     return true;
 }

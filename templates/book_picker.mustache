@@ -1,0 +1,42 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle. If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template mod_biblioclubrubook/book_picker
+    @copyright 2020 Vadim Dvorovenko
+    @copyright 2020 ООО «ЗНАНИУМ»
+    @copyright 2022 Pavel Lobanov
+    @license http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+
+    Search form and an initially empty results region.
+
+    Context variables:
+    query: current search term.
+
+    Example context (json):
+    {"query": "Mathematics"}
+}}
+<div class="biblioclubrubook_book_picker_modal_body">
+    <form>
+        <div class="input-group mb-3">
+            <input type="search" name="searchquery" class="form-control" value="{{query}}"
+                   aria-label="{{#str}}search_btn, mod_biblioclubrubook{{/str}}" required>
+            <button class="btn btn-secondary" type="submit">{{#str}}search_btn, mod_biblioclubrubook{{/str}}</button>
+        </div>
+    </form>
+    <div class="text-center" role="status"></div>
+    <div data-region="results"></div>
+</div>

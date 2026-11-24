@@ -18,17 +18,16 @@
  * Book from biblioclub.ru module
  *
  * @package mod_biblioclubrubook
+ * @copyright 2020 Vadim Dvorovenko
+ * @copyright 2020 ООО «ЗНАНИУМ»
  * @copyright 2022 Pavel Lobanov
  * @license http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-
-defined('MOODLE_INTERNAL') || die;
 
 /**
  * Backup task step
  */
 class backup_biblioclubrubook_activity_structure_step extends backup_activity_structure_step {
-
     /**
      * Define the structure to be processed by this backup step.
      *
@@ -39,18 +38,17 @@ class backup_biblioclubrubook_activity_structure_step extends backup_activity_st
         // Module stores no user info.
 
         // Define each element separated.
-        $biblioclubrubook = new backup_nested_element('biblioclubrubook', array('id'), array(
+        $biblioclubrubook = new backup_nested_element('biblioclubrubook', ['id'], [
             'name', 'timemodified', 'intro', 'introformat', 'bookid', 'bookdescription', 'bookpage',
-            'showbibliography', 'bibliographyposition', 'bookbiblio', 'bookcover'));
+            'showbibliography', 'showcover', 'bibliographyposition', 'bookbiblio', 'bookcover']);
 
         // Define sources.
-        $biblioclubrubook->set_source_table('biblioclubrubook', array('id' => backup::VAR_ACTIVITYID));
+        $biblioclubrubook->set_source_table('biblioclubrubook', ['id' => backup::VAR_ACTIVITYID]);
 
         // Define file annotations.
         $biblioclubrubook->annotate_files('mod_biblioclubrubook', 'intro', null); // This file area hasn't itemid.
 
         // Return the root element, wrapped into standard activity structure.
         return $this->prepare_activity_structure($biblioclubrubook);
-
     }
 }

@@ -1,0 +1,53 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle. If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template mod_biblioclubrubook/book_picker_results
+    @copyright 2020 Vadim Dvorovenko
+    @copyright 2020 ООО «ЗНАНИУМ»
+    @copyright 2022 Pavel Lobanov
+    @license http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+
+    Search results with a page navigator above and below the list.
+
+    Context variables:
+    publications: ID, plain author/title/record and optional validated cover URL. Pagination fields are described in book_picker_pages.
+
+    Example context (json):
+    {"publications":[{"id":1,"author":"A. Author","cname":"A book","biblio_record":"Example publication"}]}
+}}
+{{> mod_biblioclubrubook/book_picker_pages}}
+<div class="books-list">
+    {{#publications}}
+    <div class="row align-items-center my-3">
+        {{#cover}}
+        <div class="col-auto">
+            <img src="{{cover}}" alt="{{#str}}cover_alt, mod_biblioclubrubook{{/str}}" class="border border-dark">
+        </div>
+        {{/cover}}
+        <div class="col book-info">
+            <div><span class="book-author">{{author}}</span> <span class="book-cname">{{cname}}</span></div>
+            <div class="book-biblio">{{biblio_record}}</div>
+        </div>
+        <div class="col-auto">
+            <button type="button" class="btn btn-primary" data-book-id="{{id}}">
+                {{#str}}select_book_btn, mod_biblioclubrubook{{/str}}
+            </button>
+        </div>
+    </div>
+    {{/publications}}
+</div>
+{{> mod_biblioclubrubook/book_picker_pages}}

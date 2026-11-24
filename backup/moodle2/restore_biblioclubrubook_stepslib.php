@@ -18,25 +18,24 @@
  * Book from biblioclub.ru module
  *
  * @package mod_biblioclubrubook
+ * @copyright 2020 Vadim Dvorovenko
+ * @copyright 2020 ООО «ЗНАНИУМ»
  * @copyright 2022 Pavel Lobanov
  * @license http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
 
-defined('MOODLE_INTERNAL') || die();
-
 /**
  * Restore task step
  */
 class restore_biblioclubrubook_activity_structure_step extends restore_activity_structure_step {
-
     /**
      * Adds support for the 'activity' path that is common to all the activities
      * and will be processed globally here
      */
     protected function define_structure() {
 
-        $paths = array();
+        $paths = [];
         $paths[] = new restore_path_element('biblioclubrubook', '/activity/biblioclubrubook');
 
         // Return the paths wrapped into standard activity structure.

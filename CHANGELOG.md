@@ -1,5 +1,28 @@
 # Changelog
 
+## Unreleased — Marketplace review follow-up
+
+- Build readable Moodle AMD sources with the standard Grunt pipeline and ship
+  the matching source maps (#7). Use the Moodle Modal API and escaped Mustache
+  templates for the book picker (#11). The picker no longer bundles Vue or Vuex.
+- Scope book search to the course and require the activity creation capability
+  before authenticating with Biblioclub. Validate AJAX parameters and responses
+  through Moodle's external API (#8).
+- Apply Moodle PHP conventions, restore upstream attribution, complete GPL
+  notices and use English in implementation comments (#6, #9, #10, #16).
+- Validate library reader and cover URLs, escape publication labels and clean
+  saved bibliography in the activity context (#13, #14).
+- Render the reader page using Moodle templates and load its behaviour with AMD.
+  Use ordinary course links and retain a manual link for blocked popups. Serve
+  styles locally and keep layout rules in the plugin stylesheet (#11, #12, #17).
+- Use Moodle-managed sessions and cap every library request at 20 seconds in
+  total and 5 seconds to connect (#15, #19).
+- Share the block's SHA-512 organisation signature implementation (#18).
+- Keep book exports linked to the Moodle activity and retain the cover setting
+  when duplicating, backing up or restoring a book.
+- Check structure, PHP syntax, Moodle PHP standards, Grunt, JavaScript and
+  PHPUnit in GitHub Actions.
+
 ## 2026-10-12 - v1.11
 
 - Fix the Moodle Plugins Directory `moodle-plugin-ci validate` failure: add the

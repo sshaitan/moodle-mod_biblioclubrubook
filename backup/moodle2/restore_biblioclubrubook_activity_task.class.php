@@ -18,6 +18,8 @@
  * Book from biblioclub.ru module
  *
  * @package mod_biblioclubrubook
+ * @copyright 2020 Vadim Dvorovenko
+ * @copyright 2020 ООО «ЗНАНИУМ»
  * @copyright 2022 Pavel Lobanov
  * @license http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -31,7 +33,6 @@ require_once($CFG->dirroot . '/mod/biblioclubrubook/backup/moodle2/restore_bibli
  * Restore task
  */
 class restore_biblioclubrubook_activity_task extends restore_activity_task {
-
     /**
      * Define (add) particular settings this activity can have
      */
@@ -51,12 +52,16 @@ class restore_biblioclubrubook_activity_task extends restore_activity_task {
      * Define the contents in the activity that must be
      * processed by the link decoder
      */
-    static public function define_decode_contents() {
-        $contents = array();
+    public static function define_decode_contents() {
+        $contents = [];
 
-        $contents[] = new restore_decode_content('biblioclubrubook',
-	        array('intro', 'bookid', 'bookdescription', 'bookpage', 'showbibliography',
-		        'bibliographyposition', 'bookbiblio', 'bookcover'));
+        $contents[] = new restore_decode_content(
+            'biblioclubrubook',
+            ['intro', 'bookid', 'bookdescription', 'bookpage', 'showbibliography',
+                'bibliographyposition',
+            'bookbiblio',
+            'bookcover']
+        );
 
         return $contents;
     }
@@ -65,14 +70,13 @@ class restore_biblioclubrubook_activity_task extends restore_activity_task {
      * Define the decoding rules for links belonging
      * to the activity to be executed by the link decoder
      */
-    static public function define_decode_rules() {
-        $rules = array();
+    public static function define_decode_rules() {
+        $rules = [];
 
         $rules[] = new restore_decode_rule('BIBLIOCLUBRUBOOKINDEX', '/mod/biblioclubrubook/index.php?id=$1', 'course');
         $rules[] = new restore_decode_rule('BIBLIOCLUBRUBOOKVIEWBYID', '/mod/biblioclubrubook/view.php?id=$1', 'course_module');
 
         return $rules;
-
     }
 
     /**
@@ -85,8 +89,8 @@ class restore_biblioclubrubook_activity_task extends restore_activity_task {
      * by the restore final task, but are defined here at
      * activity level. All them are rules not linked to any module instance (cmid = 0)
      */
-    static public function define_restore_log_rules_for_course() {
-        $rules = array();
+    public static function define_restore_log_rules_for_course() {
+        $rules = [];
 
         $rules[] = new restore_log_rule('biblioclubrubook', 'view all', 'index.php?id={course}', null);
         $rules[] = new restore_log_rule('biblioclubrubook', 'view', 'view.php?id={course_module}', '{biblioclubrubook}');

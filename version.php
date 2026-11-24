@@ -18,6 +18,8 @@
  * Book from biblioclub.ru module
  *
  * @package mod_biblioclubrubook
+ * @copyright 2020 Vadim Dvorovenko
+ * @copyright 2020 ООО «ЗНАНИУМ»
  * @copyright 2022 Pavel Lobanov
  * @license http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -26,10 +28,11 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'mod_biblioclubrubook';  // Full name of the plugin.
-$plugin->version = 2026101201; // The current module version (Date: YYYYMMDDXX)
+$plugin->version = 2026101201; // The current module version (Date: YYYYMMDDXX).
 $plugin->requires = 2018051703; // Requires Moodle 3.5.3 (Privacy user-list API).
 $plugin->maturity = MATURITY_STABLE; // Maturity level of this plugin version.
 $plugin->release = '1.11'; // Human readable version name.
-$plugin->dependencies = array(
+// Before release, require the block version introducing organisation_login.
+$plugin->dependencies = [
     'block_biblioclub_ru' => 2026101200,
-);
+];

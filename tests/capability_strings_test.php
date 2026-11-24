@@ -8,11 +8,11 @@
 //
 // Moodle is distributed in the hope that it will be useful,
 // but WITHOUT ANY WARRANTY; without even the implied warranty of
-// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 // GNU General Public License for more details.
 //
 // You should have received a copy of the GNU General Public License
-// along with Moodle. If not, see <http://www.gnu.org/licenses/>.
+// along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
 namespace mod_biblioclubrubook;
 
@@ -25,7 +25,9 @@ namespace mod_biblioclubrubook;
  */
 #[\PHPUnit\Framework\Attributes\CoversNothing]
 final class capability_strings_test extends \basic_testcase {
-    /** Every capability must have a non-empty English and Russian description. */
+    /**
+     * Every capability must have a non-empty English and Russian description.
+     */
     public function test_declared_capabilities_have_translated_names(): void {
         $plugindir = dirname(__DIR__);
         $capabilities = [];

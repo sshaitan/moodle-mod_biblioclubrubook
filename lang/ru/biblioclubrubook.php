@@ -18,6 +18,8 @@
  * Book from biblioclub.ru module
  *
  * @package mod_biblioclubrubook
+ * @copyright 2020 Vadim Dvorovenko
+ * @copyright 2020 ООО «ЗНАНИУМ»
  * @copyright 2022 Pavel Lobanov
  * @license http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -61,11 +63,12 @@ $string['privacy:metadata:external:bookid'] = 'Идентификаторы кн
 $string['privacy:metadata:external:pages'] = 'Запрошенная страница или диапазон страниц книги.';
 $string['search_btn'] = 'Поиск';
 $string['search_error'] = 'Произошла ошибка';
+$string['search_pages'] = 'Страницы результатов поиска';
 $string['searching'] = '... идет поиск ...';
 $string['select_book_btn'] = 'Выбрать';
 $string['mod_form_show_cover'] = 'Отображать обложку книги';
 $string['mod_form_force_newpage'] = 'Принудительное открытие просмотра в новом окне';
 $string['mod_newpage_loading_title'] = 'Книга загружается...';
-$string['mod_newpage_loading_description'] = 'Пожалуйста разрешите всплывающие окна на данном ресурсе (сайте).';
+$string['mod_newpage_loading_description'] = 'Книга открывается в новой вкладке. Если она не открылась автоматически, нажмите кнопку ниже.';
 $string['mod_newpage_copyright'] = 'Университетская библиотека он-лайн, 2024';
 $string['sandbox_domain_override'] = 'Домен песочницы';
